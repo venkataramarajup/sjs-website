@@ -1,0 +1,170 @@
+<!-- Hero Section (Inspired directly by SJS Shakti brand slide) -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-frame">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">
+            {{ site.trustName }} &bull; Founded {{ site.foundedYear }}
+          </span>
+          <h1 class="hero-title">{{ site.heroTitle }}</h1>
+
+          <blockquote class="hero-motto">
+            "{{ site.motto }}"
+          </blockquote>
+
+          <p class="hero-lead">
+            Founded in {{ site.foundedYear }} with a sacred vision to build a temple dedicated to
+            <strong>Jagadambika Devi</strong>. Our aim is to fund spiritual and charitable work
+            through a <strong>self-sustaining revenue model</strong> — crafting pure homemade
+            spices rather than relying on donations.
+          </p>
+
+          <div class="hero-actions">
+            <a routerLink="/products" class="btn btn--primary">
+              Explore Our Products
+            </a>
+            <a [href]="'tel:+91' + site.primaryPhone" class="btn btn--outline">
+              Call {{ site.primaryPhone }}
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="temple-card">
+            <img
+              src="assets/images/temple-main.jpg"
+              alt="Sri Jagadambika Devi Temple Construction"
+              class="temple-card__img"
+            />
+            <figcaption class="temple-card__caption">
+              Sri Jagadambika Devi Temple &bull; Sri Puram, Kurugodu, Bellary
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Our Story & Why We Chose These Products -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Our Purpose</span>
+      <h2>Self-Sustaining Service Through Pure Spices</h2>
+      <p>
+        Connecting Bellary's dedicated chilli farmers directly with families who value authentic,
+        unadulterated homemade spices.
+      </p>
+    </div>
+
+    <div class="story-grid">
+      <article class="story-card">
+        <span class="story-card__tag">Our Story</span>
+        <h3>From Agriculture to Authentic Spice Craft</h3>
+        <p>
+          Initially supported by agricultural income, Sri Jagadambika Charitable Trust (R) expanded
+          its operations into producing high-quality <strong>Red Chilli, Turmeric, and Coriander
+          powders</strong>. Every packet sold helps build the sacred temple and sustain long-term
+          community welfare programs without depending on external donations.
+        </p>
+      </article>
+
+      <article class="story-card story-card--highlight">
+        <span class="story-card__tag">Why We Chose These Products</span>
+        <h3>Empowering Bellary's Red Chilli Farmers</h3>
+        <div class="stat-highlight">
+          <span class="stat-highlight__num">73%</span>
+          <span class="stat-highlight__label">
+            of farmers in the Bellary region of Karnataka rely on growing red chilies
+          </span>
+        </div>
+        <p>
+          Due to inadequate market facilities and intermediaries, farmers often receive low prices
+          for their hard work while consumers pay a premium for subpar spice blends. By
+          <strong>eliminating intermediaries</strong>, SJS Trust creates a direct bridge between
+          farmers and households — ensuring fair farmer earnings and pure, top-quality spices.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Supporting Our Mission: 5 Charitable Service Pillars -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Our Mission & Service Details</span>
+      <h2>Every Purchase Supports Five Pillars of Service</h2>
+      <p>
+        Sale proceeds fund not only the construction of Sri Jagadambika Devi Temple, but also
+        impactful community and cultural initiatives across the region.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      <article class="pillar-card" *ngFor="let item of pillars; let idx = index">
+        <div class="pillar-card__top">
+          <div class="pillar-icon" [ngSwitch]="item.icon" aria-hidden="true">
+            <svg *ngSwitchCase="'farmer'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+            <svg *ngSwitchCase="'education'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+            <svg *ngSwitchCase="'employment'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            <svg *ngSwitchCase="'elderly'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+            </svg>
+            <svg *ngSwitchCase="'culture'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2 3 7v2h18V7l-9-5Z"></path>
+              <path d="M5 10v9M9 10v9M15 10v9M19 10v9M3 21h18"></path>
+            </svg>
+          </div>
+          <!-- <span class="pillar-num">0{{ idx + 1 }}</span> -->
+        </div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Temple Heritage Gallery -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Sacred Construction</span>
+      <h2>Sri Jagadambika Devi Temple Progress</h2>
+      <p>Glimpses of the temple architecture and sanctuary being built in Sri Puram, Kurugodu.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <figure class="gallery-card" *ngFor="let photo of templeGallery">
+        <img [src]="photo.src" [alt]="photo.caption" loading="lazy" />
+        <figcaption>{{ photo.caption }}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Closing CTA Banner -->
+<section class="cta-banner">
+  <div class="container cta-banner__inner">
+    <div>
+      <p class="cta-banner__quote">"{{ site.secondaryQuote }}"</p>
+      <p class="cta-banner__sub">
+        Try a freshly ground batch today and contribute directly to our spiritual & charitable mission.
+      </p>
+    </div>
+    <a routerLink="/products" class="btn cta-banner__btn">
+      View All Spices &rarr;
+    </a>
+  </div>
+</section>

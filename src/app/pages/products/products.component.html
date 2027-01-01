@@ -1,0 +1,216 @@
+<!-- Page Hero -->
+<section class="products-hero">
+  <div class="container">
+    <span class="products-hero__eyebrow">100% Pure &bull; Homemade &bull; Karnataka Special</span>
+    <h1>Our Pure Spice Collection</h1>
+    <p class="products-hero__sub">
+      Freshly ground Red Chilli, Turmeric, and Coriander powders crafted without artificial colors
+      or flavors. Every purchase supports Sri Jagadambika Charitable Trust (R).
+    </p>
+    <div class="trust-badges">
+      <span class="trust-badge">FSSAI Lic. No: {{ site.fssaiLic }}</span>
+      <span class="trust-badge">100% Vegetarian</span>
+      <span class="trust-badge">Direct from Bellary Farmers</span>
+      <span class="trust-badge">Freshly Ground on Order</span>
+    </div>
+  </div>
+</section>
+
+<!-- Catalog Section -->
+<section class="section">
+  <div class="container">
+    <!-- Category Filters -->
+    <div class="filter-bar" role="tablist" aria-label="Filter products by category">
+      <button
+        type="button"
+        class="filter-btn"
+        [class.is-active]="activeCategory() === 'all'"
+        (click)="setCategory('all')"
+      >
+        All Products ({{ allProducts.length }})
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        [class.is-active]="activeCategory() === 'chilli'"
+        (click)="setCategory('chilli')"
+      >
+        Red Chilli Powder
+      </button>
+      <button
+        type="button"
+        class="filter-btn"
+        [class.is-active]="activeCategory() === 'spices'"
+        (click)="setCategory('spices')"
+      >
+        Turmeric &amp; Coriander
+      </button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="products-grid">
+      <article class="product-card" *ngFor="let product of filteredProducts()">
+        <div class="product-card__media" (click)="openDetails(product)">
+          <span class="product-badge">{{ product.badge }}</span>
+          <span class="veg-mark" title="100% Vegetarian" aria-label="100% Vegetarian">
+            <span></span>
+          </span>
+          <img
+            [src]="product.imageUrl"
+            [alt]="product.name"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="product-card__body">
+          <span class="product-card__line">{{ product.brandLine }}</span>
+          <h2 class="product-card__title">{{ product.name }}</h2>
+
+          <div class="product-meta">
+            <span class="meta-weight">Net Wt: <strong>{{ product.netWeight }}</strong></span>
+            <span class="meta-price">{{ product.mrp }}</span>
+          </div>
+
+          <p class="product-card__desc">{{ product.shortDesc }}</p>
+
+          <p class="product-card__bestfor">
+            <strong>Ideal for:</strong> {{ product.bestFor }}
+          </p>
+
+          <div class="product-card__actions">
+            <button
+              type="button"
+              class="btn btn--outline btn--sm"
+              (click)="openDetails(product)"
+            >
+              Product Info
+            </button>
+            <a
+              [href]="getWhatsAppLink(product)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary btn--sm"
+            >
+              Order / Enquire
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Our Quality Promise -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Why Choose SJS Spices</span>
+      <h2>Our Seven Pillars of Purity &amp; Quality</h2>
+      <p>
+        Customized to meet your unique spice levels and natural color preferences — crafted with
+        care from farm to kitchen.
+      </p>
+    </div>
+
+    <div class="quality-grid">
+      <article class="quality-card" *ngFor="let item of qualityPromises; let i = index">
+        <!-- <span class="quality-card__index">0{{ i + 1 }}</span> -->
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </article>
+    </div>
+
+    <!-- Order Contact Strip -->
+    <div class="order-strip">
+      <div>
+        <h3>Want to try a sample or place a bulk / custom spice order?</h3>
+        <p>
+          Call us directly at <strong>{{ site.primaryPhoneDisplay }}</strong> or
+          <strong>{{ site.secondaryPhoneDisplay }}</strong>, or email
+          <strong>{{ site.email }}</strong>.
+        </p>
+      </div>
+      <div class="order-strip__actions">
+        <a [href]="'tel:+91' + site.primaryPhone" class="btn btn--primary">
+          Call {{ site.primaryPhone }}
+        </a>
+        <a [href]="'mailto:' + site.email" class="btn btn--outline">
+          Email Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Product Detail Modal -->
+<div
+  class="modal-backdrop"
+  *ngIf="selectedProduct() as product"
+  (click)="closeDetails()"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="product.name"
+>
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <button
+      type="button"
+      class="modal-close"
+      (click)="closeDetails()"
+      aria-label="Close product details"
+    >
+      &times;
+    </button>
+
+    <div class="modal-grid">
+      <div class="modal-media">
+        <img [src]="product.imageUrl" [alt]="product.name" />
+      </div>
+
+      <div class="modal-info">
+        <span class="product-card__line">{{ product.brandLine }}</span>
+        <h2>{{ product.name }}</h2>
+
+        <div class="modal-specs">
+          <div class="spec-box">
+            <span>Net Weight</span>
+            <strong>{{ product.netWeight }}</strong>
+          </div>
+          <div class="spec-box">
+            <span>M.R.P.</span>
+            <strong>{{ product.mrp }}</strong>
+          </div>
+          <div class="spec-box">
+            <span>FSSAI Lic. No.</span>
+            <strong>{{ product.fssai }}</strong>
+          </div>
+        </div>
+
+        <p class="modal-desc">{{ product.fullDesc }}</p>
+
+        <h4 class="modal-subhead">Key Highlights</h4>
+        <ul class="modal-highlights">
+          <li *ngFor="let point of product.highlights">{{ point }}</li>
+        </ul>
+
+        <p class="modal-shelf">
+          <strong>Best For:</strong> {{ product.bestFor }}<br />
+          <strong>Shelf Life:</strong> {{ product.shelfLife }}
+        </p>
+
+        <div class="modal-actions">
+          <a
+            [href]="getWhatsAppLink(product)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp"
+          >
+            Order on WhatsApp
+          </a>
+          <a [href]="'tel:+91' + site.primaryPhone" class="btn btn--primary">
+            Call {{ site.primaryPhone }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
